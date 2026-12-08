@@ -16,3 +16,62 @@ fetch:
   file_match: older-people-net-internal-migration
   format: CSV
 backlog_id: 39177f2a-fb5e-4de6-ab21-c5baac35c23e
+detect:
+  group: area
+  group_code: area_code
+  period: year
+  value: net_migration
+  precision_pct: 5.0
+  slice_by:
+  - sex
+  - age_group
+  - geo_level
+  filters:
+    geo_level:
+    - country
+    - region
+  units: []
+  default_unit: people (net migration)
+  polarity: []
+  labels:
+  - when:
+      sex:
+      - All adults
+      age_group:
+      - 65+
+    label: Net migration, all aged 65+
+  - when:
+      sex:
+      - Men
+      age_group:
+      - 65+
+    label: Net migration, men aged 65+
+  - when:
+      sex:
+      - Women
+      age_group:
+      - 65+
+    label: Net migration, women aged 65+
+  - when:
+      sex:
+      - All adults
+      age_group:
+      - 85+
+    label: Net migration, all aged 85+
+  - when:
+      sex:
+      - Men
+      age_group:
+      - 85+
+    label: Net migration, men aged 85+
+  - when:
+      sex:
+      - Women
+      age_group:
+      - 85+
+    label: Net migration, women aged 85+
+  default_higher_is_better: true
+  min_groups_rank: 3
+  min_groups_outlier: 5
+  outlier_z: 2.5
+  top_n: 20

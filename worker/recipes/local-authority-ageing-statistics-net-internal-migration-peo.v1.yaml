@@ -1,0 +1,84 @@
+# Approved by Ammar Asif at 2026-12-08T11:59:25.741584+00:00.
+# Do not edit: approved recipes are immutable. Import a new version instead.
+source: local-authority-ageing-statistics-net-internal-migration-peo
+version: 1
+description: Net internal migration of people aged 65+ and 85+ by local authority, sex and age group for
+  2019. Duplicate slug columns are dropped in favour of the label columns. Suppressed values (marked x)
+  become null.
+steps:
+- op: drop_columns
+  columns:
+  - calendar-years
+  - sex
+  - age-groups
+- op: parse_number
+  columns:
+  - V4_1
+  markers:
+  - x
+- op: drop_columns
+  columns:
+  - Data Marking
+- op: rename_columns
+  mapping:
+    Sex: sex
+    Time: year
+    V4_1: net_migration
+    AgeGroups: age_group
+    Geography: area
+    administrative-geography: area_code
+- op: cast
+  columns:
+    year: int
+- op: classify_prefix
+  column: area_code
+  into: geo_level
+  mapping:
+    E06: local_authority
+    E07: local_authority
+    E08: local_authority
+    E09: local_authority
+    E10: county
+    E11: metropolitan_county
+    E12: region
+    E13: london_inner_outer
+    E92: country
+    K02: uk
+    K03: great_britain
+    N09: local_authority
+    N92: country
+    S12: local_authority
+    S92: country
+    W06: local_authority
+    W92: country
+  default: other
+checks:
+  expected_columns:
+  - net_migration
+  - year
+  - area_code
+  - area
+  - sex
+  - age_group
+  - geo_level
+  row_count:
+    min: 1500
+    max: 3000
+  not_null:
+  - year
+  - area_code
+  - area
+  - sex
+  - age_group
+  - geo_level
+  unique:
+  - area_code
+  - sex
+  - age_group
+  ranges:
+    year:
+      min: 2019.0
+      max: 2019.0
+    net_migration:
+      min: -20000.0
+      max: 10000.0
